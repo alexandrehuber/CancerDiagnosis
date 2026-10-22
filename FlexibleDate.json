@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "flexibleDate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["valeur"],
+          "properties": {
+            "valeur": {
+              "oneOf": [
+                { "type": "string", "pattern": "^[0-9]{4}$" },
+                { "type": "string", "pattern": "^(0[1-9]|1[0-2]).[0-9]{4}$" },
+                { "type": "string", "format": "date" }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["debut", "fin"],
+          "properties": {
+            "debut": {
+              "oneOf": [
+                { "type": "string", "pattern": "^[0-9]{4}$" },
+                { "type": "string", "pattern": "^(0[1-9]|1[0-2]).[0-9]{4}$" },
+                { "type": "string", "format": "date" }
+              ]
+            },
+            "fin": {
+              "oneOf": [
+                { "type": "string", "pattern": "^[0-9]{4}$" },
+                { "type": "string", "pattern": "^(0[1-9]|1[0-2]).[0-9]{4}$" },
+                { "type": "string", "format": "date" }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
