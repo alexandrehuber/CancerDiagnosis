@@ -1,0 +1,33 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "cancerSurgery": {
+            "type": "object",
+            "required": [
+                "surgeryDate",
+                "surgeryDescription"
+            ],
+            "properties": {
+                "surgeryDate": {
+                    "type": "string",
+                    "format": "date"
+                },
+                "surgeryDescription": {
+                    "type": "string"
+                },
+                "tnmPathologicalStage": {
+                    "$ref": "TNMStage.json#/$defs/tnmStage"
+                },
+                "margins": {
+                    "type": "string",
+                    "enum": [
+                        "R0",
+                        "R1",
+                        "R2",
+                        "Rx"
+                    ]
+                }
+            }
+        }
+    }
+}

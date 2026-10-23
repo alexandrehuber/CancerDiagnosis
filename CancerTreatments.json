@@ -1,0 +1,28 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "cancerTreatments": {
+            "type": "object",
+            "properties": {
+                "treatmentGoal": {
+                    "type": "string",
+                    "enum": [
+                        "Visée curative",
+                        "Visée palliative"
+                    ]
+                },
+                "treatments": {
+                    "type":"array",
+                    "items": {
+                        "anyOf": [
+                            { "$ref": "CancerSurgery.json#/$defs/cancerSurgery" },
+                            { "$ref": "SystemicTreatment.json#/$defs/systemicTreatment" },
+                            { "$ref": "Radiotherapy.json#/$defs/radiotherapy" },
+                            { "$ref": "OtherTreatment.json#/$defs/otherTreatment" }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

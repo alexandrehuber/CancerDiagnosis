@@ -1,0 +1,15 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "otherTreatment": {
+            "type": "object",
+            "required": [ "otherTreatmentDate", "otherTreatmentDescription" ],
+            "properties": {
+                "otherTreatmentDate": {
+                    "$ref": "FlexibleDate.json#/$defs/flexibleDate"
+                },
+                "otherTreatmentDescription": { "type": "string" }
+            }
+        }
+    }
+}

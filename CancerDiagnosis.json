@@ -1,125 +1,204 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "diagnosis": { "type": "string" },
-    "diagnosisComplement": { "type": "string"},
-    "topographie": { "type": "string" },
-    "stage": {
-        "type": "object"
-    },
-    "cancerEvents": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "eventDate": { "$ref": "flexibleDate" }
-        }
-      }
-    },
-    "diagnosticPrimaire": {
-      "type": "object",
-      "required": [
-        "dateDiagnostic",
-        "statutClinique",
-        "verification",
-        "topographie",
-        "morphologie"
-      ],
-      "properties": {
-        "dateDiagnostic": { "type": "string", "format": "date" },
-        "statutClinique": { "type": "string" },
-        "verification": { "type": "string" },
-        "topographie": {
-          "type": "object",
-          "required": ["libelle", "code", "systeme", "lateralite"],
-          "properties": {
-            "libelle": { "type": "string" },
-            "code": { "type": "string" },
-            "systeme": { "type": "string" },
-            "lateralite": { "type": "string" }
-          }
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "histology": {
+            "type": "string"
         },
-        "morphologie": {
-          "type": "object",
-          "required": ["libelle", "code", "systeme", "gradeHistologique"],
-          "properties": {
-            "libelle": { "type": "string" },
-            "code": { "type": "string" },
-            "systeme": { "type": "string" },
-            "gradeHistologique": {
-              "type": "object",
-              "required": ["score", "systeme", "codeSnomed"],
-              "properties": {
-                "score": { "type": "string" },
-                "systeme": { "type": "string" },
-                "codeSnomed": { "type": "string" }
-              }
-            }
-          }
-        }
-      }
-    },
-    "stadificationTNM": {
-      "type": "object",
-      "required": [
-        "typeStadification",
-        "editionClassification",
-        "stadeGlobal",
-        "criteres"
-      ],
-      "properties": {
-        "typeStadification": { "type": "string" },
-        "editionClassification": { "type": "string" },
-        "stadeGlobal": {
-          "type": "object",
-          "required": ["valeur"],
-          "properties": {
-            "valeur": { "type": "string" }
-          }
+        "primaryOrigin": {
+            "type": "string"
         },
-        "criteres": {
-          "type": "object",
-          "required": ["t", "n", "m"],
-          "properties": {
-            "t": { "$ref": "#/$defs/critereTNM" },
-            "n": { "$ref": "#/$defs/critereTNM" },
-            "m": { "$ref": "#/$defs/critereTNM" }
-          }
-        }
-      }
-    },
-    "biomarqueurs": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["marqueur", "codeLoinc", "statut"],
-        "properties": {
-          "marqueur": { "type": "string" },
-          "codeLoinc": { "type": "string" },
-          "statut": { "type": "string" },
-          "quantification": {
+        "localization": {
+            "type": "string"
+        },
+        "stage": {
             "type": "object",
-            "required": ["valeur", "unite"],
-            "properties": {
-              "valeur": { "type": "number" },
-              "unite": { "type": "string" }
+            "anyOf": [
+                { "$ref": "TNMStage.json#$defs/tnmStage" }
+            ]
+        },
+        "biomarkers": {
+            "type": "string"
+        },
+        "cancerEvents": {
+            "type": "array",
+            "items": {
+                "$ref": "CancerEvents.json#/$defs/cancerEvent"
             }
-          },
-          "methode": { "type": "string" },
-          "score": { "type": "string" }
+        },
+        "diagnosticPrimaire": {
+            "type": "object",
+            "required": [
+                "dateDiagnostic",
+                "statutClinique",
+                "verification",
+                "topographie",
+                "morphologie"
+            ],
+            "properties": {
+                "dateDiagnostic": {
+                    "type": "string",
+                    "format": "date"
+                },
+                "statutClinique": {
+                    "type": "string"
+                },
+                "verification": {
+                    "type": "string"
+                },
+                "topographie": {
+                    "type": "object",
+                    "required": [
+                        "libelle",
+                        "code",
+                        "systeme",
+                        "lateralite"
+                    ],
+                    "properties": {
+                        "libelle": {
+                            "type": "string"
+                        },
+                        "code": {
+                            "type": "string"
+                        },
+                        "systeme": {
+                            "type": "string"
+                        },
+                        "lateralite": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "morphologie": {
+                    "type": "object",
+                    "required": [
+                        "libelle",
+                        "code",
+                        "systeme",
+                        "gradeHistologique"
+                    ],
+                    "properties": {
+                        "libelle": {
+                            "type": "string"
+                        },
+                        "code": {
+                            "type": "string"
+                        },
+                        "systeme": {
+                            "type": "string"
+                        },
+                        "gradeHistologique": {
+                            "type": "object",
+                            "required": [
+                                "score",
+                                "systeme",
+                                "codeSnomed"
+                            ],
+                            "properties": {
+                                "score": {
+                                    "type": "string"
+                                },
+                                "systeme": {
+                                    "type": "string"
+                                },
+                                "codeSnomed": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "stadificationTNM": {
+            "type": "object",
+            "required": [
+                "typeStadification",
+                "editionClassification",
+                "stadeGlobal",
+                "criteres"
+            ],
+            "properties": {
+                "typeStadification": {
+                    "type": "string"
+                },
+                "editionClassification": {
+                    "type": "string"
+                },
+                "stadeGlobal": {
+                    "type": "object",
+                    "required": [
+                        "valeur"
+                    ],
+                    "properties": {
+                        "valeur": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "criteres": {
+                    "type": "object",
+                    "required": [
+                        "t",
+                        "n",
+                        "m"
+                    ],
+                    "properties": {
+                        "t": {
+                            "$ref": "#/$defs/critereTNM"
+                        },
+                        "n": {
+                            "$ref": "#/$defs/critereTNM"
+                        },
+                        "m": {
+                            "$ref": "#/$defs/critereTNM"
+                        }
+                    }
+                }
+            }
+        },
+        "biomarqueurs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "marqueur",
+                    "codeLoinc",
+                    "statut"
+                ],
+                "properties": {
+                    "marqueur": {
+                        "type": "string"
+                    },
+                    "codeLoinc": {
+                        "type": "string"
+                    },
+                    "statut": {
+                        "type": "string"
+                    },
+                    "quantification": {
+                        "type": "object",
+                        "required": [
+                            "valeur",
+                            "unite"
+                        ],
+                        "properties": {
+                            "valeur": {
+                                "type": "number"
+                            },
+                            "unite": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "methode": {
+                        "type": "string"
+                    },
+                    "score": {
+                        "type": "string"
+                    }
+                }
+            }
         }
-      }
     }
-  },
-  "$defs": {
-    "critereTNM": {
-      "type": "object",
-      "required": ["valeur", "codeSnomed"],
-      "properties": {
-        "valeur": { "type": "string" },
-        "codeSnomed": { "type": "string" }
-      }
-    }
-  }
 }

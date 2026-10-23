@@ -1,0 +1,44 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "radiotherapy": {
+            "type": "object",
+            "required": [ "radiotherapyDate", "radiotherapyLocalization" ],
+            "properties": {
+                "radiotherapyDate": {
+                    "$ref": "FlexibleDate.json#/$defs/flexibleDate"
+                },
+                "radiotherapyLocalization": { "type": "string" },
+                "radiotherapyGoal": {
+                    "type": "string",
+                    "enum": [
+                        "Localement curative",
+                        "Palliative",
+                        "Hémostatique"
+                    ]
+                },
+                "radiotherapyTotalDose": { "type": "number" },
+                "radiotherapyFractionDose": { "type": "number" },
+                "radiotherapyFractionNumber": { "type": "integer" },
+                "radiotherapyScheduling": {
+                    "type": "string",
+                    "enum": [
+                        "1x/jour",
+                        "2x/jour",
+                        "3x/semaine"
+                    ]
+                },
+                "radiotherapyDescription": { "type": "string" },
+                "endRadiotherapyReason": {
+                    "type": "string",
+                    "enum": [
+                        "Selon protocole",
+                        "Intolérance",
+                        "Progression",
+                        "Autre"
+                    ]
+                }
+            }
+        }
+    }
+}

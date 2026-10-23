@@ -1,0 +1,36 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "systemicTreatment": {
+            "type": "object",
+            "required": [ "treatmentDate", "treatmentDescription" ],
+            "properties": {
+                "treatmentDate": {
+                    "$ref": "FlexibleDate.json#/$defs/flexibleDate"
+                },
+                "treatmentDescription":{
+                    "type": "string"
+                },
+                "bestResponse": {
+                    "type": "string",
+                    "enum": [
+                        "CR",
+                        "PR",
+                        "SD",
+                        "PD"
+                    ]
+                },
+                "responseDescription": {"type":"string" },
+                "endTreatmentReason": {
+                    "type": "string",
+                    "enum": [
+                        "Selon protocole",
+                        "Intolérance",
+                        "Progression",
+                        "Autre"
+                    ]
+                }
+            }
+        }
+    }
+}

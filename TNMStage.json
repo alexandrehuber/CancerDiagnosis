@@ -1,0 +1,188 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "tnmStage": {
+            "type": "object",
+            "properties": {
+                "tnmVersion": {
+                    "type": "string",
+                    "enum": [
+                        "7ème",
+                        "8ème",
+                        "9ème"
+                    ]
+                },
+                "tnmType": {
+                    "type": "string",
+                    "enum": [
+                        "Clinique",
+                        "Pathologique"
+                    ]
+                },
+
+                "t": {
+                    "type": "object",
+                    "properties": {
+                        "tPrefix": {
+                            "type": "string",
+                            "enum": [
+                                "c",
+                                "p",
+                                "yc",
+                                "yp"
+                            ]
+                        },
+                        "tValue": {
+                            "type": "string",
+                            "enum": [
+                                "Tis",
+                                "Ta",
+                                "T0",
+                                "T1",
+                                "T1mi",
+                                "T1a",
+                                "T1a1",
+                                "T1a2",
+                                "T1b",
+                                "T1c",
+                                "T1d",
+                                "T2",
+                                "T2a",
+                                "T2b",
+                                "T2c",
+                                "T3",
+                                "T3a",
+                                "T3b",
+                                "T3c",
+                                "T3d",
+                                "T4",
+                                "T4a",
+                                "T4b",
+                                "T4c",
+                                "T4d",
+                                "Tx"
+                            ]
+                        },
+                        "tModifiers": { "type": "string" }
+                    }
+
+                },
+                "n": {
+                    "type": "object",
+                    "properties": {
+                        "nPrefix": {
+                            "type": "string",
+                            "enum": [
+                                "c",
+                                "p",
+                                "yc",
+                                "yp"
+                            ]
+                        },
+                        "nValue": {
+                            "type": "string",
+                            "enum": [
+                                "N0",
+                                "N1",
+                                "N1mi",
+                                "N1a",
+                                "N1b",
+                                "N1c",
+                                "N2",
+                                "N2a",
+                                "N2b",
+                                "N2c",
+                                "N3",
+                                "N3a",
+                                "N3b",
+                                "N3c",
+                                "Nx"
+                            ]
+                        },
+                        "nModifiers": { "type": "string" }
+                    }
+                },
+                "m": {
+                    "type": "object",
+                    "properties": {
+                        "mPrefix": {
+                            "type": "string",
+                            "enum": [
+                                "c",
+                                "p",
+                                "yc",
+                                "yp"
+                            ]
+                        },
+                        "mValue": {
+                            "type": "string",
+                            "enum": [
+                                "M0",
+                                "M1",
+                                "M1a",
+                                "M1b",
+                                "M1c",
+                                "M1d",
+                                "Mx"
+                            ]
+                        },
+                        "mModifiers": { "type": "string" }
+                    }
+                },
+                "stageGroup": {
+                    "type": "object",
+                    "properties": {
+                        "stage": {
+                            "type": "string",
+                            "enum": [
+                                "0",
+                                "I",
+                                "IA",
+                                "IA1",
+                                "IA2",
+                                "IA3",
+                                "IB",
+                                "IB1",
+                                "IB2",
+                                "IB3",
+                                "IB4",
+                                "IC",
+                                "IC1",
+                                "IC2",
+                                "IC3",
+                                "II",
+                                "IIA",
+                                "IIA1",
+                                "IIA2",
+                                "IIB",
+                                "IIB1",
+                                "IIB2",
+                                "IIC",
+                                "IIC1",
+                                "IIC2",
+                                "III",
+                                "IIIA",
+                                "IIIA1",
+                                "IIIA2",
+                                "IIIB",
+                                "IIIB1",
+                                "IIIB2",
+                                "IIIC",
+                                "IIIC1",
+                                "IIIC2",
+                                "IV",
+                                "IVA",
+                                "IVA1",
+                                "IVA2",
+                                "IVB",
+                                "IVC",
+                                "IS"
+                            ]
+                        },
+                        "stageGroupModifier": { "type": "string" }
+                    }
+                }
+            }
+        }
+    }
+}
