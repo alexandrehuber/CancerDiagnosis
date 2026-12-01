@@ -17,9 +17,7 @@
                 { "$ref": "TNMStage.json#$defs/tnmStage" }
             ]
         },
-        "biomarkers": {
-            "type": "string"
-        },
+        "biomarkers": { "type": "string" },
         "cancerEvents": {
             "type": "array",
             "items": {
