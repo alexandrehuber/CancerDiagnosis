@@ -12,9 +12,7 @@
                     "type": "string",
                     "format": "date"
                 },
-                "surgeryDescription": {
-                    "type": "string"
-                },
+                "surgeryDescription": { "type": "string" },
                 "pathologyDescription": { "type": "string" },
                 "tnmPathologicalStage": {
                     "$ref": "TNMStage.json#/$defs/tnmStage"
