@@ -20,7 +20,8 @@
                         "PD"
                     ]
                 },
-                "responseDescription": {"type":"string" },
+                "responseDescription": { "type": "string" },
+                "adverseEvents": { "type": "string" }
                 "endTreatmentReason": {
                     "type": "string",
                     "enum": [
