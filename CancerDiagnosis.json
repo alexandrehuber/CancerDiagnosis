@@ -2,15 +2,9 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-        "histology": {
-            "type": "string"
-        },
-        "primaryOrigin": {
-            "type": "string"
-        },
-        "localization": {
-            "type": "string"
-        },
+        "histology": { "type": "string" },
+        "primaryOrigin": { "type": "string" },
+        "localization": { "type": "string" },
         "stage": {
             "type": "object",
             "anyOf": [
