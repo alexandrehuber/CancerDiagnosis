@@ -15,6 +15,7 @@
                 "surgeryDescription": {
                     "type": "string"
                 },
+                "pathologyDescription": { "type": "string" },
                 "tnmPathologicalStage": {
                     "$ref": "TNMStage.json#/$defs/tnmStage"
                 },
