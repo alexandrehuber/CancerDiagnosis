@@ -20,14 +20,14 @@
                     "enum": [
                         "Diagnostic",
                         "Récidive",
-                        "Progression",
-                        "Suspicion de récidive / progression"
+                        "Progression"
                     ]
                 },
                 "examinations": {
                     "type": "string"
                 },
-                "treatments": { "$ref": "CancerTreatments.json#/$defs/cancerTreatments" }
+                "treatments": { "$ref": "CancerTreatments.json#/$defs/cancerTreatments" },
+                "followUp": { "type": "string" }
             }
         }
     }
