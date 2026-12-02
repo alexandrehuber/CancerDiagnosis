@@ -9,7 +9,9 @@
                     "$ref": "FlexibleDate.json#/$defs/flexibleDate"
                 },
                 "treatmentDescription":{
-                    "type": "string"
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 3
                 },
                 "bestResponse": {
                     "type": "string",
@@ -18,10 +20,19 @@
                         "PR",
                         "SD",
                         "PD"
-                    ]
+                    ],
+                    "x-control": "combobox"
                 },
-                "responseDescription": { "type": "string" },
-                "adverseEvents": { "type": "string" }
+                "responseDescription": {
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 3
+                },
+                "adverseEvents": {
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 3
+                 },
                 "endTreatmentReason": {
                     "type": "string",
                     "enum": [
@@ -29,7 +40,8 @@
                         "Intolérance",
                         "Progression",
                         "Autre"
-                    ]
+                    ],
+                    "x-control": "combobox"
                 }
             }
         }

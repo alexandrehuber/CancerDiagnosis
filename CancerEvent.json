@@ -13,7 +13,9 @@
                     "$ref": "FlexibleDate.json#/$defs/flexibleDate"
                 },
                 "eventDescription": {
-                    "type": "string"
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 3
                 },
                 "eventCategory": {
                     "type": "string",
@@ -21,13 +23,20 @@
                         "Diagnostic",
                         "Récidive",
                         "Progression"
-                    ]
+                    ],
+                    "x-control": "combobox"
                 },
                 "examinations": {
-                    "type": "string"
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 10
                 },
                 "treatments": { "$ref": "CancerTreatments.json#/$defs/cancerTreatments" },
-                "followUp": { "type": "string" }
+                "followUp": {
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 10
+                }
             }
         }
     }

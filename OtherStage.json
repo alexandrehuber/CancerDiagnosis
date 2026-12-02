@@ -1,1 +1,25 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "otherStage": {
+            "type": "object",
+            "required": [ "stagingSystem", "stageValue" ],
+            "properties": {
+                "stagingSystem": {
+                    "type": "string",
+                    "enum": [
+                        "FIGO",
+                        "Ann-Arbor",
+                        "Masaoka-Koga"
+                    ],
+                    "x-control": "combobox"
+                },
+                "stageValue": {
+                    "type": "string",
+                    "x-control": "textbox"
+                }
+            }
+        }
+    }
+}
 

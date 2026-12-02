@@ -8,7 +8,11 @@
                 "otherTreatmentDate": {
                     "$ref": "FlexibleDate.json#/$defs/flexibleDate"
                 },
-                "otherTreatmentDescription": { "type": "string" }
+                "otherTreatmentDescription": {
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 3
+                }
             }
         }
     }

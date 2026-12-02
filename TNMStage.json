@@ -10,14 +10,16 @@
                         "7ème",
                         "8ème",
                         "9ème"
-                    ]
+                    ],
+                    "x-control": "combobox"
                 },
                 "tnmType": {
                     "type": "string",
                     "enum": [
                         "Clinique",
                         "Pathologique"
-                    ]
+                    ],
+                    "x-control": "combobox"
                 },
 
                 "t": {
@@ -30,7 +32,8 @@
                                 "p",
                                 "yc",
                                 "yp"
-                            ]
+                            ],
+                            "x-control": "combobox"
                         },
                         "tValue": {
                             "type": "string",
@@ -61,9 +64,13 @@
                                 "T4c",
                                 "T4d",
                                 "Tx"
-                            ]
+                            ],
+                            "x-control": "combobox"
                         },
-                        "tModifiers": { "type": "string" }
+                        "tModifiers": {
+                            "type": "string",
+                            "x-control": "textbox"
+                        }
                     }
 
                 },
@@ -77,7 +84,8 @@
                                 "p",
                                 "yc",
                                 "yp"
-                            ]
+                            ],
+                            "x-control": "combobox"
                         },
                         "nValue": {
                             "type": "string",
@@ -97,9 +105,13 @@
                                 "N3b",
                                 "N3c",
                                 "Nx"
-                            ]
+                            ],
+                            "x-control": "combobox"
                         },
-                        "nModifiers": { "type": "string" }
+                        "nModifiers": {
+                            "type": "string",
+                            "x-control": "textbox"
+                        }
                     }
                 },
                 "m": {
@@ -112,7 +124,8 @@
                                 "p",
                                 "yc",
                                 "yp"
-                            ]
+                            ],
+                            "x-control": "combobox"
                         },
                         "mValue": {
                             "type": "string",
@@ -124,9 +137,13 @@
                                 "M1c",
                                 "M1d",
                                 "Mx"
-                            ]
+                            ],
+                            "x-control": "combobox"
                         },
-                        "mModifiers": { "type": "string" }
+                        "mModifiers": {
+                            "type": "string",
+                            "x-control": "textbox"
+                        }
                     }
                 },
                 "stageGroup": {
@@ -177,9 +194,13 @@
                                 "IVB",
                                 "IVC",
                                 "IS"
-                            ]
+                            ],
+                            "x-control": "combobox"
                         },
-                        "stageGroupModifier": { "type": "string" }
+                        "stageGroupModifier": {
+                            "type": "string",
+                            "x-control": "textbox"
+                        }
                     }
                 }
             }

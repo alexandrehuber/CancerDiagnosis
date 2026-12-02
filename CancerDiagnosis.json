@@ -2,22 +2,39 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-        "histology": { "type": "string" },
-        "primaryOrigin": { "type": "string" },
-        "localization": { "type": "string" },
-        "stage": {
-            "type": "object",
-            "anyOf": [
-                { "$ref": "TNMStage.json#$defs/tnmStage" },
-                { "$ref": "OtherStage.json#$def/otherStage" }
-            ]
+        "histology": {
+            "type": "string",
+            "x-control": "textbox"
         },
-        "biomarkers": { "type": "string" },
+        "primaryOrigin": {
+            "type": "string",
+            "x-control": "textbox"
+        },
+        "localization": {
+            "type": "string",
+            "x-control": "textbox"
+        },
+        "stages": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "anyOf": [
+                    { "$ref": "TNMStage.json#$defs/tnmStage" },
+                    { "$ref": "OtherStage.json#$def/otherStage" }
+                ]
+            },
+            "x-control": "list"
+        },
+        "biomarkers": {
+            "type": "string",
+            "x-control": "textbox"
+        },
         "cancerEvents": {
             "type": "array",
             "items": {
                 "$ref": "CancerEvents.json#/$defs/cancerEvent"
-            }
+            },
+            "x-control": "list"
         }
     }
 }

@@ -12,8 +12,16 @@
                     "type": "string",
                     "format": "date"
                 },
-                "surgeryDescription": { "type": "string" },
-                "pathologyDescription": { "type": "string" },
+                "surgeryDescription": {
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 3
+                },
+                "pathologyDescription": {
+                    "type": "string",
+                    "x-control": "textarea",
+                    "x-rows": 3
+                },
                 "tnmPathologicalStage": {
                     "$ref": "TNMStage.json#/$defs/tnmStage"
                 },
@@ -24,7 +32,8 @@
                         "R1",
                         "R2",
                         "Rx"
-                    ]
+                    ],
+                    "x-control": "combobox"
                 }
             }
         }

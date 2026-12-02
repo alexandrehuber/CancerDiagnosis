@@ -15,7 +15,7 @@
                     "type":"array",
                     "items": {
                         "anyOf": [
-                            { "$ref": "CancerSurgery.json#/$defs/cancerSurgery" },
+                            { "$ref": "Surgery.json#/$defs/surgery" },
                             { "$ref": "SystemicTreatment.json#/$defs/systemicTreatment" },
                             { "$ref": "Radiotherapy.json#/$defs/radiotherapy" },
                             { "$ref": "OtherTreatment.json#/$defs/otherTreatment" }
